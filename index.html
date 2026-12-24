@@ -92,16 +92,26 @@
   }
   .intro{color:var(--cuerpo);max-width:56ch}
 
-  /* Tarjetas */
+  /* Tarjetas: sistema angular Axora/Dash, esquinas recortadas en diagonal
+     (arriba-derecha y abajo-izquierda), sin redondeo. El borde neutro se
+     resuelve con envoltorio: fondo claro recortado + interior inset 1px
+     recortado con el fondo de tarjeta. */
   .tarjeta{
+    background:rgba(255,255,255,.10);
+    border-radius:0;
+    padding:1px;
+    clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));
+    filter:drop-shadow(0 16px 40px rgba(0,0,0,.45));
+  }
+  .tarjeta-interior{
     background:var(--tarjeta);
-    border:1px solid var(--borde);
-    border-radius:6px;
+    border-radius:0;
+    clip-path:polygon(0 0,calc(100% - 21.4px) 0,100% 21.4px,100% 100%,21.4px 100%,0 calc(100% - 21.4px));
     -webkit-backdrop-filter:blur(18px);
             backdrop-filter:blur(18px);
-    box-shadow:0 16px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04);
   }
-  .general{padding:1.6rem 1.75rem;margin-top:2.2rem}
+  .general{margin-top:2.2rem}
+  .general-interior{padding:1.6rem 1.75rem}
   .general p{color:var(--cuerpo)}
   .general p strong{color:var(--texto);font-weight:600}
 
@@ -118,7 +128,7 @@
   }
 
   /* Lista de servicios */
-  .servicios{margin-top:1.25rem;overflow:hidden}
+  .servicios{margin-top:1.25rem}
   .servicios h2{
     font-family:"Funnel Display","Inter",system-ui,sans-serif;
     font-size:1.05rem;font-weight:600;letter-spacing:-0.01em;
@@ -127,7 +137,8 @@
   ul{list-style:none;padding:.4rem .75rem .9rem}
   li{
     display:flex;justify-content:space-between;align-items:center;gap:1rem;
-    padding:.95rem 1rem;border-radius:6px;
+    padding:.95rem 1rem;border-radius:0;
+    clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
     transition:background .25s ease;
   }
   li + li{border-top:1px solid rgba(255,255,255,.06)}
@@ -143,12 +154,12 @@
   footer p{margin-bottom:.55rem}
   a{color:var(--rojo);text-decoration:none;font-weight:500}
   a:hover{text-decoration:underline;text-underline-offset:3px}
-  a:focus-visible{outline:2px solid rgba(255,255,255,.55);outline-offset:3px;border-radius:6px}
+  a:focus-visible{outline:2px solid rgba(255,255,255,.55);outline-offset:3px;border-radius:0}
   .powered{margin-top:2.8rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.06)}
   .powered img{display:block;width:140px;max-width:60vw;height:auto;opacity:.92}
 
   @media (max-width:520px){
-    .general{padding:1.35rem 1.25rem}
+    .general-interior{padding:1.35rem 1.25rem}
     .servicios h2{padding:1.2rem 1.25rem .3rem}
     ul{padding:.35rem .45rem .8rem}
     li{padding:.9rem .8rem}
@@ -179,11 +190,14 @@
   </header>
 
   <section class="tarjeta general reveal" style="--i:4" aria-label="Aviso general">
-    <p><strong>Estamos realizando trabajos de mantenimiento en nuestra infraestructura.</strong>
-    Los servicios se restablecerán de forma gradual. Agradecemos su comprensión.</p>
+    <div class="tarjeta-interior general-interior">
+      <p><strong>Estamos realizando trabajos de mantenimiento en nuestra infraestructura.</strong>
+      Los servicios se restablecerán de forma gradual. Agradecemos su comprensión.</p>
+    </div>
   </section>
 
   <section class="tarjeta servicios reveal" style="--i:5" aria-label="Estado por servicio">
+    <div class="tarjeta-interior">
     <h2>Servicios</h2>
     <ul>
       <li><span class="nombre">Sitio web</span><span class="estado"><span class="punto" style="--d:0s" aria-hidden="true"></span>En mantenimiento</span></li>
@@ -193,6 +207,7 @@
       <li><span class="nombre">POS</span><span class="estado"><span class="punto" style="--d:1s" aria-hidden="true"></span>En mantenimiento</span></li>
       <li><span class="nombre">Correo</span><span class="estado"><span class="punto" style="--d:1.25s" aria-hidden="true"></span>En mantenimiento</span></li>
     </ul>
+    </div>
   </section>
 
   <footer class="reveal" style="--i:6">
