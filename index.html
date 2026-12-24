@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estado de Axora — Axora Software Solutions</title>
+<meta name="description" content="Página pública de estado de los servicios de Axora Software Solutions.">
+<style>
+  :root{--rojo:#FE3250;--fondo:#0a0a0a;--superficie:#181818;--borde:#2a2a2a;--texto:#f5f5f5;--muted:#a3a3a3;--ambar:#f5b544}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--fondo);color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;padding:2.5rem 1.25rem}
+  main{max-width:680px;margin:0 auto}
+  .logo{font-size:2rem;font-weight:800;letter-spacing:.06em;color:var(--texto)}
+  .logo span{color:var(--rojo)}
+  .sub{font-size:.72rem;letter-spacing:.34em;color:var(--muted);text-transform:uppercase;margin-top:.15rem}
+  h1{font-size:1.35rem;font-weight:650;margin:2.2rem 0 .5rem}
+  p{color:var(--muted)}
+  .general{background:var(--superficie);border:1px solid var(--borde);border-left:4px solid var(--ambar);border-radius:2px;padding:1rem 1.15rem;margin:1.4rem 0}
+  .general strong{color:var(--texto)}
+  ul{list-style:none;margin-top:1rem;border:1px solid var(--borde);border-radius:2px;overflow:hidden}
+  li{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--superficie);padding:.85rem 1.15rem;border-bottom:1px solid var(--borde)}
+  li:last-child{border-bottom:0}
+  .estado{color:var(--ambar);font-size:.9rem;white-space:nowrap}
+  .estado::before{content:"";display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:var(--ambar);margin-right:.45rem;vertical-align:middle}
+  footer{margin-top:2.2rem;color:var(--muted);font-size:.92rem}
+  a{color:var(--rojo);text-decoration:none}
+  a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">AX<span>O</span>RA</div>
+  <div class="sub">Software Solutions</div>
+
+  <h1>Estado de los servicios</h1>
+  <p>En esta página puede consultar el estado general de los servicios de Axora Software Solutions.</p>
+
+  <div class="general">
+    <strong>Mantenimiento en curso.</strong>
+    <p>Estamos realizando trabajos de mantenimiento en nuestra infraestructura. Los servicios se restablecerán de forma gradual. Agradecemos su comprensión.</p>
+  </div>
+
+  <ul>
+    <li><span>Sitio web</span><span class="estado">En mantenimiento</span></li>
+    <li><span>Dash</span><span class="estado">En mantenimiento</span></li>
+    <li><span>SSO</span><span class="estado">En mantenimiento</span></li>
+    <li><span>CRM</span><span class="estado">En mantenimiento</span></li>
+    <li><span>POS</span><span class="estado">En mantenimiento</span></li>
+    <li><span>Correo</span><span class="estado">En mantenimiento</span></li>
+  </ul>
+
+  <footer>
+    <p>Si necesita comunicarse con nosotros, puede escribir a
+    <a href="mailto:contacto@axora.com.mx">contacto@axora.com.mx</a>.</p>
+    <p style="margin-top:.6rem">Axora Software Solutions — Sitios y tiendas que venden para PyMEs en México.</p>
+  </footer>
+</main>
+</body>
+</html>
