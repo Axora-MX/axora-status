@@ -1,1 +1,14 @@
-{"contacto":"contacto@axora.com.mx","general":"mantenimiento","mensaje":"Mantenimiento en curso. Estamos realizando trabajos de mantenimiento en nuestra infraestructura. Los servicios se restablecerán de forma gradual. Agradecemos su comprensión.","servicios":{"correo":"mantenimiento","crm":"mantenimiento","dash":"mantenimiento","pos":"mantenimiento","sitio_web":"mantenimiento","sso":"mantenimiento"}}
+{
+  "contacto": "contacto@axora.com.mx",
+  "general": "operativo",
+  "mensaje": "Todos los sistemas operativos.",
+  "actualizado": "2026-12-24",
+  "servicios": {
+    "correo": "operativo",
+    "crm": "operativo",
+    "dash": "operativo",
+    "pos": "operativo",
+    "sitio_web": "operativo",
+    "sso": "operativo"
+  }
+}

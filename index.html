@@ -18,6 +18,7 @@
     --cuerpo:#c9c9cf;
     --muted:#8e8e96;
     --ambar:#f5b544;
+    --verde:#2ecc71;
     --tarjeta:rgba(255,255,255,.03);
     --borde:rgba(255,255,255,.06);
     --ease:cubic-bezier(.22,1,.36,1);
@@ -115,10 +116,10 @@
   .general p{color:var(--cuerpo)}
   .general p strong{color:var(--texto);font-weight:600}
 
-  /* Punto de estado: indicador ambar, sin contorno */
+  /* Punto de estado: indicador verde operativo, sin contorno */
   .punto{
     position:relative;flex:none;width:9px;height:9px;border-radius:50%;
-    background:var(--ambar);
+    background:var(--verde);
     animation:latido 2.2s ease-in-out infinite;
     animation-delay:var(--d,0s);
   }
@@ -146,7 +147,7 @@
   .nombre{font-weight:500;color:var(--texto)}
   .estado{
     display:inline-flex;align-items:center;gap:.6rem;white-space:nowrap;
-    font-size:.88rem;font-weight:500;color:var(--ambar);
+    font-size:.88rem;font-weight:500;color:var(--verde);
   }
 
   /* Pie */
@@ -191,8 +192,8 @@
 
   <section class="tarjeta general reveal" style="--i:4" aria-label="Aviso general">
     <div class="tarjeta-interior general-interior">
-      <p><strong>Estamos realizando trabajos de mantenimiento en nuestra infraestructura.</strong>
-      Los servicios se restablecerán de forma gradual. Agradecemos su comprensión.</p>
+      <p><strong>Todos los sistemas operativos.</strong>
+      Última actualización: 24 de diciembre de 2026.</p>
     </div>
   </section>
 
@@ -200,12 +201,12 @@
     <div class="tarjeta-interior">
     <h2>Servicios</h2>
     <ul>
-      <li><span class="nombre">Sitio web</span><span class="estado"><span class="punto" style="--d:0s" aria-hidden="true"></span>En mantenimiento</span></li>
-      <li><span class="nombre">Dash</span><span class="estado"><span class="punto" style="--d:.25s" aria-hidden="true"></span>En mantenimiento</span></li>
-      <li><span class="nombre">SSO</span><span class="estado"><span class="punto" style="--d:.5s" aria-hidden="true"></span>En mantenimiento</span></li>
-      <li><span class="nombre">CRM</span><span class="estado"><span class="punto" style="--d:.75s" aria-hidden="true"></span>En mantenimiento</span></li>
-      <li><span class="nombre">POS</span><span class="estado"><span class="punto" style="--d:1s" aria-hidden="true"></span>En mantenimiento</span></li>
-      <li><span class="nombre">Correo</span><span class="estado"><span class="punto" style="--d:1.25s" aria-hidden="true"></span>En mantenimiento</span></li>
+      <li><span class="nombre">Sitio web</span><span class="estado"><span class="punto" style="--d:0s" aria-hidden="true"></span>Operativo</span></li>
+      <li><span class="nombre">Dash</span><span class="estado"><span class="punto" style="--d:.25s" aria-hidden="true"></span>Operativo</span></li>
+      <li><span class="nombre">SSO</span><span class="estado"><span class="punto" style="--d:.5s" aria-hidden="true"></span>Operativo</span></li>
+      <li><span class="nombre">CRM</span><span class="estado"><span class="punto" style="--d:.75s" aria-hidden="true"></span>Operativo</span></li>
+      <li><span class="nombre">POS</span><span class="estado"><span class="punto" style="--d:1s" aria-hidden="true"></span>Operativo</span></li>
+      <li><span class="nombre">Correo</span><span class="estado"><span class="punto" style="--d:1.25s" aria-hidden="true"></span>Operativo</span></li>
     </ul>
     </div>
   </section>
