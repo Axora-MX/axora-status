@@ -5,54 +5,221 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Estado de Axora — Axora Software Solutions</title>
 <meta name="description" content="Página pública de estado de los servicios de Axora Software Solutions.">
+<meta name="theme-color" content="#070708">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{--rojo:#FE3250;--fondo:#0a0a0a;--superficie:#181818;--borde:#2a2a2a;--texto:#f5f5f5;--muted:#a3a3a3;--ambar:#f5b544}
+  :root{
+    --rojo:#FE3250;
+    --fondo:#070708;
+    --texto:#f5f5f7;
+    --cuerpo:#c9c9cf;
+    --muted:#8e8e96;
+    --ambar:#f5b544;
+    --tarjeta:rgba(255,255,255,.03);
+    --borde:rgba(255,255,255,.09);
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--fondo);color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;padding:2.5rem 1.25rem}
-  main{max-width:680px;margin:0 auto}
-  .logo{font-size:2rem;font-weight:800;letter-spacing:.06em;color:var(--texto)}
-  .logo span{color:var(--rojo)}
-  .sub{font-size:.72rem;letter-spacing:.34em;color:var(--muted);text-transform:uppercase;margin-top:.15rem}
-  h1{font-size:1.35rem;font-weight:650;margin:2.2rem 0 .5rem}
-  p{color:var(--muted)}
-  .general{background:var(--superficie);border:1px solid var(--borde);border-left:4px solid var(--ambar);border-radius:2px;padding:1rem 1.15rem;margin:1.4rem 0}
-  .general strong{color:var(--texto)}
-  ul{list-style:none;margin-top:1rem;border:1px solid var(--borde);border-radius:2px;overflow:hidden}
-  li{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--superficie);padding:.85rem 1.15rem;border-bottom:1px solid var(--borde)}
-  li:last-child{border-bottom:0}
-  .estado{color:var(--ambar);font-size:.9rem;white-space:nowrap}
-  .estado::before{content:"";display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:var(--ambar);margin-right:.45rem;vertical-align:middle}
-  footer{margin-top:2.2rem;color:var(--muted);font-size:.92rem}
-  a{color:var(--rojo);text-decoration:none}
-  a:hover{text-decoration:underline}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--fondo);
+    color:var(--texto);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:16.5px;line-height:1.7;
+    min-height:100vh;
+    padding:clamp(2.5rem,7vh,4.5rem) 1.25rem 3rem;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* Fondo: resplandores, retícula y viñeta */
+  .fondo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .resplandor{position:absolute;border-radius:50%;filter:blur(90px);will-change:transform}
+  .resplandor--uno{
+    width:640px;height:640px;top:-280px;right:-160px;
+    background:radial-gradient(circle,rgba(254,50,80,.20) 0%,rgba(254,50,80,0) 65%);
+    animation:deriva-uno 18s ease-in-out infinite alternate;
+  }
+  .resplandor--dos{
+    width:560px;height:560px;bottom:-300px;left:-200px;
+    background:radial-gradient(circle,rgba(254,50,80,.13) 0%,rgba(254,50,80,0) 65%);
+    animation:deriva-dos 18s ease-in-out infinite alternate;
+  }
+  @keyframes deriva-uno{
+    from{transform:translate(0,0) scale(1)}
+    to{transform:translate(-90px,70px) scale(1.15)}
+  }
+  @keyframes deriva-dos{
+    from{transform:translate(0,0) scale(1.1)}
+    to{transform:translate(80px,-60px) scale(.95)}
+  }
+  .reticula{
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 32%,#000 30%,transparent 78%);
+            mask-image:radial-gradient(ellipse 90% 70% at 50% 32%,#000 30%,transparent 78%);
+  }
+  .vineta{
+    position:absolute;inset:0;
+    background:radial-gradient(ellipse 120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55) 100%);
+  }
+
+  main{max-width:720px;margin:0 auto}
+
+  /* Entrada animada con stagger */
+  .reveal{opacity:0;animation:subir .8s var(--ease) forwards;animation-delay:calc(var(--i,0)*95ms)}
+  @keyframes subir{
+    from{opacity:0;transform:translateY(22px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+
+  /* Encabezado */
+  .logo{display:block;width:240px;max-width:70vw;height:auto}
+  .linea{
+    width:64px;height:3px;border-radius:99px;background:var(--rojo);
+    margin:2rem 0 1.6rem;transform-origin:left;
+    animation:crecer .9s var(--ease) .35s both;
+    box-shadow:0 0 18px rgba(254,50,80,.55);
+  }
+  @keyframes crecer{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .eyebrow{
+    font-size:.72rem;font-weight:600;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:.7rem;
+  }
+  h1{
+    font-family:"Funnel Display","Inter",system-ui,sans-serif;
+    font-size:clamp(34px,6vw,52px);font-weight:700;
+    line-height:1.08;letter-spacing:-0.02em;margin-bottom:1rem;
+  }
+  .intro{color:var(--cuerpo);max-width:56ch}
+
+  /* Tarjetas */
+  .tarjeta{
+    background:var(--tarjeta);
+    border:1px solid var(--borde);
+    border-radius:24px;
+    -webkit-backdrop-filter:blur(18px);
+            backdrop-filter:blur(18px);
+    box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .general{padding:1.6rem 1.75rem;margin-top:2.2rem}
+  .pill{
+    display:inline-flex;align-items:center;gap:.55rem;
+    font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ambar);
+    background:rgba(245,181,68,.09);
+    border:1px solid rgba(245,181,68,.32);
+    border-radius:99px;padding:.42rem .95rem;margin-bottom:1rem;
+  }
+  .general p{color:var(--cuerpo)}
+  .general p strong{color:var(--texto);font-weight:600}
+
+  /* Punto de estado pulsante */
+  .punto{position:relative;flex:none;width:9px;height:9px;border-radius:50%;background:var(--ambar)}
+  .punto::after{
+    content:"";position:absolute;inset:0;border-radius:50%;
+    border:1.5px solid var(--ambar);
+    animation:anillo 2.2s var(--ease) infinite;
+    animation-delay:var(--d,0s);
+  }
+  @keyframes anillo{
+    0%{transform:scale(1);opacity:.85}
+    70%,100%{transform:scale(2.7);opacity:0}
+  }
+
+  /* Lista de servicios */
+  .servicios{margin-top:1.25rem;overflow:hidden}
+  .servicios h2{
+    font-family:"Funnel Display","Inter",system-ui,sans-serif;
+    font-size:1.05rem;font-weight:600;letter-spacing:-0.01em;
+    padding:1.35rem 1.75rem .35rem;
+  }
+  ul{list-style:none;padding:.4rem .75rem .9rem}
+  li{
+    display:flex;justify-content:space-between;align-items:center;gap:1rem;
+    padding:.95rem 1rem;border-radius:14px;
+    transition:background .25s ease;
+  }
+  li + li{border-top:1px solid rgba(255,255,255,.05)}
+  li:hover{background:rgba(255,255,255,.035)}
+  .nombre{font-weight:500;color:var(--texto)}
+  .estado{
+    display:inline-flex;align-items:center;gap:.6rem;white-space:nowrap;
+    font-size:.88rem;font-weight:500;color:var(--ambar);
+  }
+
+  /* Pie */
+  footer{margin-top:2.6rem;color:var(--muted);font-size:.95rem}
+  footer p{margin-bottom:.55rem}
+  a{color:var(--rojo);text-decoration:none;font-weight:500}
+  a:hover{text-decoration:underline;text-underline-offset:3px}
+  a:focus-visible{outline:2px solid var(--rojo);outline-offset:3px;border-radius:4px}
+  .powered{margin-top:2.8rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.07)}
+  .powered img{display:block;width:110px;height:auto;opacity:.92}
+
+  @media (max-width:520px){
+    .general{padding:1.35rem 1.25rem}
+    .servicios h2{padding:1.2rem 1.25rem .3rem}
+    ul{padding:.35rem .45rem .8rem}
+    li{padding:.9rem .8rem}
+    .estado{font-size:.82rem}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1}
+    html{scroll-behavior:auto}
+  }
 </style>
 </head>
 <body>
+<div class="fondo" aria-hidden="true">
+  <div class="resplandor resplandor--uno"></div>
+  <div class="resplandor resplandor--dos"></div>
+  <div class="reticula"></div>
+  <div class="vineta"></div>
+</div>
+
 <main>
-  <img src="logo.svg" alt="Axora Software Solutions" style="height:52px;width:auto;display:block">
+  <header>
+    <img class="logo reveal" style="--i:0" src="axora-logo.svg" alt="Axora Software Solutions" width="240" height="66">
+    <div class="linea" aria-hidden="true"></div>
+    <p class="eyebrow reveal" style="--i:1">Página de estado</p>
+    <h1 class="reveal" style="--i:2">Estado de los servicios</h1>
+    <p class="intro reveal" style="--i:3">En esta página puede consultar el estado general de los servicios de Axora Software Solutions.</p>
+  </header>
 
-  <h1>Estado de los servicios</h1>
-  <p>En esta página puede consultar el estado general de los servicios de Axora Software Solutions.</p>
+  <section class="tarjeta general reveal" style="--i:4" aria-label="Aviso general">
+    <span class="pill"><span class="punto" aria-hidden="true"></span>Mantenimiento en curso</span>
+    <p><strong>Estamos realizando trabajos de mantenimiento en nuestra infraestructura.</strong>
+    Los servicios se restablecerán de forma gradual. Agradecemos su comprensión.</p>
+  </section>
 
-  <div class="general">
-    <strong>Mantenimiento en curso.</strong>
-    <p>Estamos realizando trabajos de mantenimiento en nuestra infraestructura. Los servicios se restablecerán de forma gradual. Agradecemos su comprensión.</p>
-  </div>
+  <section class="tarjeta servicios reveal" style="--i:5" aria-label="Estado por servicio">
+    <h2>Servicios</h2>
+    <ul>
+      <li><span class="nombre">Sitio web</span><span class="estado"><span class="punto" style="--d:0s" aria-hidden="true"></span>En mantenimiento</span></li>
+      <li><span class="nombre">Dash</span><span class="estado"><span class="punto" style="--d:.25s" aria-hidden="true"></span>En mantenimiento</span></li>
+      <li><span class="nombre">SSO</span><span class="estado"><span class="punto" style="--d:.5s" aria-hidden="true"></span>En mantenimiento</span></li>
+      <li><span class="nombre">CRM</span><span class="estado"><span class="punto" style="--d:.75s" aria-hidden="true"></span>En mantenimiento</span></li>
+      <li><span class="nombre">POS</span><span class="estado"><span class="punto" style="--d:1s" aria-hidden="true"></span>En mantenimiento</span></li>
+      <li><span class="nombre">Correo</span><span class="estado"><span class="punto" style="--d:1.25s" aria-hidden="true"></span>En mantenimiento</span></li>
+    </ul>
+  </section>
 
-  <ul>
-    <li><span>Sitio web</span><span class="estado">En mantenimiento</span></li>
-    <li><span>Dash</span><span class="estado">En mantenimiento</span></li>
-    <li><span>SSO</span><span class="estado">En mantenimiento</span></li>
-    <li><span>CRM</span><span class="estado">En mantenimiento</span></li>
-    <li><span>POS</span><span class="estado">En mantenimiento</span></li>
-    <li><span>Correo</span><span class="estado">En mantenimiento</span></li>
-  </ul>
-
-  <footer>
+  <footer class="reveal" style="--i:6">
     <p>Si necesita comunicarse con nosotros, puede escribir a
     <a href="mailto:contacto@axora.com.mx">contacto@axora.com.mx</a>.</p>
-    <p style="margin-top:.6rem">Axora Software Solutions — Sitios y tiendas que venden para PyMEs en México.</p>
-    <p style="margin-top:1.4rem;font-size:.62rem;letter-spacing:.08em;color:var(--muted);display:flex;align-items:center;gap:.45rem">Powered by <img src="logo.svg" alt="Axora" style="height:14px;width:auto"></p>
+    <p>Axora Software Solutions — Sitios y tiendas que venden para PyMEs en México.</p>
+    <div class="powered">
+      <img src="logo.svg" alt="Powered by Axora" width="110" height="30">
+    </div>
   </footer>
 </main>
 </body>
